@@ -1,101 +1,106 @@
-# GameStore Fullstack
+# GameStoreFullstack
 
-A full stack school project built with React frontend, ASP.NET Core Web API backend, Entity Framework Core, SQL Server/SQL Express and xUnit tests.
+GameStoreFullstack is a full stack application built with React as frontend and ASP.NET Core Web API as backend. The project is built as a monorepo with both frontend and backend in the same GitHub repository.
+
+## Technologies
+
+* React
+* Vite
+* ASP.NET Core Web API
+* .NET 9
+* Entity Framework Core
+* SQL Server / SQL Express LocalDB
+* xUnit
+* NSubstitute
 
 ## Project structure
 
-```text
-GameStoreFullstack/
-  backend/
-    GameStore.Api/        # ASP.NET Core Web API
-    GameStore.Tests/      # xUnit tests for services
-  frontend/               # React frontend
-```
+* `frontend` contains the React frontend.
+* `backend/GameStore.Api` contains the ASP.NET Core Web API.
+* `backend/GameStore.Tests` contains the xUnit test project.
 
-## Requirements covered
+## Features
 
-- Public GitHub repository with README.
-- Monorepo with frontend and backend in the same repository.
-- React frontend with CRUD, navigation and basic error handling.
-- .NET Web API with Controllers and Services.
-- No CQRS and no MediatR.
-- Two entities: Category and Product.
-- One-to-many relation: one Category has many Products.
-- Dependency Injection through interfaces.
-- Repository pattern and generic repository.
-- Entity Framework Core with SQL Server/SQL Express connection string.
-- Async/await in API, services and repositories.
-- DTOs for requests and responses.
-- Separate xUnit test project with project reference to backend.
-- Services tested by mocking repository interfaces with NSubstitute.
-- At least 7 unit tests with Arrange-Act-Assert comments.
+The application is a simple GameStore system with two entities:
 
-## Backend setup
+* Category
+* Product
 
-Open a terminal in `backend/GameStore.Api` and run:
+A Category can have many Products, which creates a one-to-many relationship.
 
-```bash
-dotnet restore
-dotnet run
-```
+The frontend supports CRUD functionality:
 
-Default API URL:
+* Show products and categories
+* Create products and categories
+* Update products and categories
+* Delete products and categories
+* Basic navigation between Products and Categories
+* Basic error handling if the API is not available
 
-```text
-https://localhost:7019
-```
+## Backend architecture
 
-Swagger:
+The backend uses a layered structure:
 
-```text
+* Domain layer for entities
+* Application layer for DTOs and services
+* Infrastructure layer for database context and repositories
+* API layer for controllers
+
+The backend includes:
+
+* Controllers
+* Services
+* DTOs for requests and responses
+* Interfaces for services and repositories
+* Dependency Injection
+* Repository Pattern
+* Generic Repository
+* Entity Framework Core
+* SQL Server / SQL Express connection string
+* Async/await
+
+CQRS and MediatR are not used.
+
+## Running the backend
+
+Navigate to the backend API project:
+
+cd backend/GameStore.Api
+
+Run the API:
+
+dotnet run --launch-profile https
+
+Swagger should be available at:
+
 https://localhost:7019/swagger
-```
 
-The database is created automatically with `EnsureCreatedAsync()` when the API starts.
+## Running the frontend
 
-Default connection string in `appsettings.json` uses SQL Server LocalDB:
+Navigate to the frontend project:
 
-```text
-Server=(localdb)\\mssqllocaldb;Database=GameStoreDb;Trusted_Connection=True;TrustServerCertificate=True;
-```
+cd frontend
 
-If you use SQL Express instead, change it to something like:
+Install dependencies:
 
-```text
-Server=.\\SQLEXPRESS;Database=GameStoreDb;Trusted_Connection=True;TrustServerCertificate=True;
-```
+npm.cmd install
 
-## Frontend setup
+Run the frontend:
 
-Open a terminal in `frontend` and run:
+npm.cmd run dev
 
-```bash
-npm install
-npm run dev
-```
+The frontend should be available at:
 
-Default frontend URL:
-
-```text
 http://localhost:5173
-```
 
-## Tests
+## Running tests
 
-Open a terminal in `backend/GameStore.Tests` and run:
+Run the tests from the root folder:
 
-```bash
-dotnet test
-```
+dotnet test backend/GameStore.Tests/GameStore.Tests.csproj
 
-## Suggested commit messages
+The test project uses xUnit and NSubstitute. Services are tested by mocking repository interfaces.
 
-Use at least 5 commits, for example:
+## GitHub and commits
 
-1. `Initial project structure`
-2. `Add domain models and database context`
-3. `Add repositories and services`
-4. `Add controllers and DTOs`
-5. `Add React CRUD frontend`
-6. `Add xUnit tests with NSubstitute`
-7. `Update README with setup instructions`
+The project is submitted as a public GitHub repository. The repository contains both frontend and backend in the same monorepo and has more than five commits with clear commit messages.
